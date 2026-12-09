@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fredrick Muli · Legal Notes — Know your rights in plain language</title>
+<meta name="description" content="Fredrick Muli — LLB student. Short plain-language recordings on everyday Kenyan law, in English and Kiswahili. Open to internships and attachments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": { "three": "https://fastly.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<style>
+  :root{
+    --pri:#2E86B8; --pri-2:#57B8DE; --deep:#0E2A3A; --deep-2:#16384F;
+    --gold:#E8C877; --ink:#0E2A3A; --muted:#46687B; --panel:rgba(240,249,252,.88);
+    --panel-2:rgba(255,255,255,.78); --line:rgba(46,134,184,.22); --r-lg:18px; --r-md:12px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter','Segoe UI',system-ui,sans-serif;color:var(--ink);line-height:1.6;overflow-x:hidden}
+  #bg{position:fixed;inset:0;z-index:0;display:block}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--pri),var(--pri-2),var(--gold))}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(14,42,58,.72);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:14px;padding:10px 22px;max-width:1080px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;color:#EAF6FB;font-weight:600;font-family:'Space Grotesk',sans-serif;font-size:15px}
+  .brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid rgba(232,200,119,.55)}
+  .links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  .links a{color:#C9E5F1;text-decoration:none;font-size:13px;padding:6px 12px;border-radius:999px}
+  .links a:hover{background:rgba(87,184,222,.18);color:#fff}
+  .lang-toggle{display:flex;border:1px solid rgba(201,229,241,.35);border-radius:999px;overflow:hidden}
+  .lang-toggle button{background:transparent;border:0;color:#C9E5F1;font:inherit;font-size:12.5px;font-weight:600;padding:5px 12px;cursor:pointer}
+  .lang-toggle button.active{background:var(--pri);color:#fff}
+
+  main{position:relative;z-index:2}
+  section{position:relative;padding:84px 22px}
+  section::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0}
+  section.hero::before{background:radial-gradient(ellipse 70% 60% at 50% 42%,rgba(14,42,58,.55),rgba(14,42,58,.25) 72%,transparent)}
+  section.pad::before{background:linear-gradient(180deg,rgba(14,42,58,.62),rgba(22,56,79,.55) 40%,rgba(14,42,58,.62))}
+  .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto}
+
+  /* hero */
+  .hero{min-height:88vh;display:flex;align-items:center}
+  .hero .wrap{text-align:center}
+  .eyebrow{display:inline-block;padding:6px 16px;border-radius:999px;border:1px solid rgba(232,200,119,.5);background:rgba(232,200,119,.10);color:#F3E3B0;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.1rem,6vw,3.7rem);line-height:1.12;color:#F2FAFD;letter-spacing:-.02em;text-shadow:0 6px 30px rgba(0,0,0,.45);max-width:820px;margin:0 auto}
+  .sub{color:#C9E5F1;max-width:660px;margin:18px auto 0;font-size:15.5px}
+  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:14px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-pri{background:linear-gradient(135deg,#2E86B8,#1E5F86);color:#F2FAFD;box-shadow:0 14px 34px rgba(46,134,184,.4)}
+  .btn-ghost{border-color:rgba(201,229,241,.45);color:#EAF6FB;background:rgba(255,255,255,.06)}
+  .stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 20px;min-width:150px}
+  .stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:20px;color:var(--deep)}
+  .stat span{font-size:12px;color:var(--muted)}
+  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#C9E5F1;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-align:center}
+  .scroll-hint .arrow{display:block;font-size:16px;animation:bounce 1.8s infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+  .sec-head{margin-bottom:24px}
+  .label{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
+  h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.6rem,3.5vw,2.3rem);color:#F2FAFD;letter-spacing:-.01em}
+  .sec-sub{color:#C9E5F1;max-width:620px;margin-top:8px;font-size:14.5px}
+
+  /* recordings */
+  .note{background:rgba(232,200,119,.12);border:1px dashed rgba(232,200,119,.5);border-radius:var(--r-md);color:#F3E3B0;font-size:13px;padding:12px 16px;margin-bottom:20px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .r-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;display:flex;flex-direction:column;gap:12px;backdrop-filter:blur(6px)}
+  .r-top{display:flex;align-items:center;justify-content:space-between}
+  .r-num{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--pri);font-size:13px;letter-spacing:1px}
+  .chip{font-size:11.5px;color:var(--deep-2);background:rgba(87,184,222,.16);padding:4px 10px;border-radius:999px;font-weight:600}
+  .r-card h3{font-family:'Space Grotesk',sans-serif;font-size:16.5px;color:var(--deep);line-height:1.35}
+  .r-card p{font-size:13px;color:var(--muted)}
+  .wave{display:flex;align-items:center;gap:3px;height:26px;margin:6px 0}
+  .wave i{width:4px;border-radius:3px;background:linear-gradient(180deg,var(--pri-2),var(--pri));display:block}
+  .slot-btn{margin-top:auto;border:1px dashed var(--pri);background:rgba(46,134,184,.08);color:var(--deep);border-radius:10px;padding:10px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .slot-btn:hover{background:rgba(46,134,184,.16)}
+  .r-card.live{border-color:var(--pri);box-shadow:0 12px 30px rgba(46,134,184,.16)}
+  .rights-list{margin:2px 0 4px;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.75}
+  .rights-list li{margin-bottom:2px}
+  audio{border-radius:10px;outline:none}
+
+  /* topics */
+  .topics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .topic{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
+  .topic .ico{font-size:22px;margin-bottom:8px}
+  .topic h3{font-family:'Space Grotesk',sans-serif;font-size:15px;color:var(--deep)}
+  .topic p{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;backdrop-filter:blur(6px)}
+  .panel h3{font-family:'Space Grotesk',sans-serif;color:var(--deep);margin-bottom:10px;font-size:16px}
+  .panel p{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+  .fact{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .fact:last-child{border-bottom:0}
+  .fact b{color:var(--deep)} .fact span{color:var(--muted);text-align:right}
+  .bar{height:7px;border-radius:99px;background:rgba(46,134,184,.14);overflow:hidden;margin-top:5px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--pri-2))}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .tag-row span{font-size:12px;background:rgba(46,134,184,.12);color:var(--deep-2);padding:5px 11px;border-radius:999px}
+
+  /* contact */
+  .contact-card{max-width:640px;margin:0 auto;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;backdrop-filter:blur(6px)}
+  .contact-chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .contact-chips a{display:inline-flex;gap:8px;align-items:center;text-decoration:none;color:var(--deep);background:var(--panel-2);border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:600}
+  .contact-chips a:hover{border-color:var(--pri)}
+
+  footer{position:relative;z-index:2;text-align:center;padding:30px 20px 44px;color:#9FC6D8;font-size:12.5px}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:var(--deep);color:#EAF6FB;font-size:13px;padding:10px 20px;border-radius:999px;opacity:0;transition:all .2s;z-index:70}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:860px){
+    .cards,.topics,.about-grid{grid-template-columns:1fr}
+    .links{display:none}
+    section{padding:64px 18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .scroll-hint .arrow{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+<div class="progress" id="progress"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#home"><img src="assets/logo-legal.jpeg" alt="Fredrick Muli mark"><span data-en="Fredrick Muli · Legal Notes" data-sw="Fredrick Muli · Dokezo za Sheria">Fredrick Muli · Legal Notes</span></a>
+    <div class="links">
+      <a href="#recordings" data-en="Recordings" data-sw="Rekodi">Recordings</a>
+      <a href="#topics" data-en="Topics" data-sw="Mada">Topics</a>
+      <a href="#about" data-en="About" data-sw="Kuhusu">About</a>
+      <a href="#contact" data-en="Contact" data-sw="Wasiliana">Contact</a>
+    </div>
+    <div class="lang-toggle">
+      <button id="btn-en" class="active">EN</button>
+      <button id="btn-sw">SW</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="wrap">
+      <span class="eyebrow" data-en="Legal literacy · Recordings & plain notes" data-sw="Elimu ya sheria · Rekodi na maelezo rahisi">Legal literacy · Recordings &amp; plain notes</span>
+      <h1 data-en="Know your rights, in plain language." data-sw="Jua haki zako, kwa lugha rahisi.">Know your rights, in plain language.</h1>
+      <p class="sub" data-en="Fredrick Muli — LLB student at Mount Kenya School of Law. Short recordings and notes on everyday Kenyan law, in English and Kiswahili. Open to internships, attachments, and volunteer work in law." data-sw="Fredrick Muli — mwanafunzi wa LLB, Mount Kenya School of Law. Rekodi fupi na maelezo kuhusu sheria za kila siku Kenya, kwa Kiingereza na Kiswahili. Niko wazi kwa mafunzo (internship), attachment na kazi za hiari za kisheria.">Fredrick Muli — LLB student at Mount Kenya School of Law. Short recordings and notes on everyday Kenyan law, in English and Kiswahili. Open to internships, attachments, and volunteer work in law.</p>
+      <div class="cta-row">
+        <a class="btn btn-pri" href="#recordings" data-en="🎧 Listen to recordings" data-sw="🎧 Sikiza rekodi">🎧 Listen to recordings</a>
+        <a class="btn btn-ghost" href="#contact" data-en="Work with me" data-sw="Fanya nami kazi">Work with me</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-en="Year 1 · LLB" data-sw="Mwaka 1 · LLB">Year 1 · LLB</b><span data-en="Mount Kenya School of Law" data-sw="Mount Kenya School of Law">Mount Kenya School of Law</span></div>
+        <div class="stat"><b data-en="2 fluent languages" data-sw="Lugha 2 za ufasaha">2 fluent languages</b><span data-en="English · Kiswahili" data-sw="Kiingereza · Kiswahili">English · Kiswahili</span></div>
+        <div class="stat"><b data-en="6 topic areas" data-sw="Maeneo 6 ya mada">6 topic areas</b><span data-en="Everyday legal questions" data-sw="Maswali ya kisheria ya kila siku">Everyday legal questions</span></div>
+      </div>
+    </div>
+    <div class="scroll-hint">Scroll<span class="arrow">↓</span></div>
+  </section>
+
+  <!-- RECORDINGS -->
+  <section id="recordings" class="pad">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label" data-en="Recordings library" data-sw="Maktaba ya rekodi">Recordings library</div>
+        <h2 data-en="Short recordings on everyday rights" data-sw="Rekodi fupi kuhusu haki za kila siku">Short recordings on everyday rights</h2>
+        <p class="sec-sub" data-en="Each recording comes with plain notes in English and Kiswahili. Drop your audio or video into a slot; the notes are refined around what you recorded." data-sw="Kila rekodi ina maelezo rahisi kwa Kiingereza na Kiswahili. Weka rekodi yako kwenye nafasi; maelezo yatatayarishwa kulingana na kile ulichorekodi.">Each recording comes with plain notes in English and Kiswahili. Drop your audio or video into a slot; the notes are refined around what you recorded.</p>
+      </div>
+      <div class="note" data-en="Recording 01 is live below. For future recordings: drop the file into assets/recordings/, point the card player to it, and I'll refine the transcript and bilingual notes." data-sw="Rekodi ya 01 iko hai hapa chini. Kwa rekodi zijazo: weka faili kwenye assets/recordings/, unganisha kadi na faili, na mimi nitatayarisha nakala na maelezo ya lugha mbili.">Recording 01 is live below. For future recordings: drop the file into assets/recordings/, point the card player to it, and I'll refine the transcript and bilingual notes.</div>
+      <div class="cards">
+
+        <article class="r-card live">
+          <div class="r-top"><span class="r-num">RECORDING 01 · LIVE</span><span class="chip">1:19</span></div>
+          <h3 data-en="Your rights when arrested — Article 49, Constitution of Kenya" data-sw="Haki zako ukikamatwa — Kifungu cha 49, Katiba ya Kenya">Your rights when arrested — Article 49, Constitution of Kenya</h3>
+          <p data-en="What Article 49 says about arrest: the reason for arrest, staying silent, contacting a lawyer, not confessing against yourself, seeking bond or bail, and being taken to court within 24 hours." data-sw="Kile Kifungu cha 49 cha Katiba inasema kuhusu kukamatwa: sababu ya kukamatwa, kukaa kimya, kuwasiliana na wakili, kutotoa ushahidi unaojikudhuru, kuomba dhamana, na kufikishwa mahakani ndani ya saa 24.">What Article 49 says about arrest: the reason for arrest, staying silent, contacting a lawyer, not confessing against yourself, seeking bond or bail, and being taken to court within 24 hours.</p>
+          <ol class="rights-list">
+            <li data-en="Be told the reason for your arrest" data-sw="Kuambiwa sababu ya kukamatwa">Be told the reason for your arrest</li>
+            <li data-en="The right to remain silent" data-sw="Haki ya kukaa kimya">The right to remain silent</li>
+            <li data-en="Contact an advocate or family member" data-sw="Kuwasiliana na wakili au mwanafamilia">Contact an advocate or family member</li>
+            <li data-en="Do not make statements that incriminate you" data-sw="Usitoe taarifa zinazojikudhuru">Do not make statements that incriminate you</li>
+            <li data-en="Apply for bond or bail" data-sw="Kuomba bond au dhamana">Apply for bond or bail</li>
+            <li data-en="Be taken to court within 24 hours" data-sw="Kufikishwa mahakani ndani ya saa 24">Be taken to court within 24 hours</li>
+          </ol>
+          <audio controls preload="metadata" src="assets/recordings/recording-01.mp3"></audio>
+        </article>
+
+        <article class="r-card">
+          <div class="r-top"><span class="r-num">RECORDING 02</span><span class="chip" data-en="≈ 3–5 min" data-sw="≈ dak. 3–5">≈ 3–5 min</span></div>
+          <h3 data-en="Renting a house: what your lease should say" data-sw="Kupanga nyumba: mkataba unafaa kuonyesha nini">Renting a house: what your lease should say</h3>
+          <p data-en="Deposits, repairs, rent increases, and how to handle disagreements with a landlord." data-sw="Dipu, matengenezo, nyongeza ya rent, na namna ya kushughulikia mzozo na mwenye nyumba.">Deposits, repairs, rent increases, and how to handle disagreements with a landlord.</p>
+          <div class="wave" aria-hidden="true"></div>
+          <button class="slot-btn" data-en="＋ Add recording file" data-sw="＋ Weka faili ya rekodi" data-slot="Recording 02">＋ Add recording file</button>
+        </article>
+
+        <article class="r-card">
+          <div class="r-top"><span class="r-num">RECORDING 03</span><span class="chip" data-en="≈ 3–5 min" data-sw="≈ dak. 3–5">≈ 3–5 min</span></div>
+          <h3 data-en="Starting work: your basic employment rights" data-sw="Kuanza kazi: haki zako za msingi kazini">Starting work: your basic employment rights</h3>
+          <p data-en="Written terms, pay, leave, and what happens when a job comes to an end." data-sw="Masharti ya kimaandishi, mshahara, likizo, na nini kinatokea kazi ikikoma.">Written terms, pay, leave, and what happens when a job comes to an end.</p>
+          <div class="wave" aria-hidden="true"></div>
+          <button class="slot-btn" data-en="＋ Add recording file" data-sw="＋ Weka faili ya rekodi" data-slot="Recording 03">＋ Add recording file</button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPICS -->
+  <section id="topics" class="pad">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label" data-en="Topic map" data-sw="Ramani ya mada">Topic map</div>
+        <h2 data-en="Six everyday legal areas" data-sw="Maeneo sita ya kisheria ya kila siku">Six everyday legal areas</h2>
+      </div>
+      <div class="topics">
+        <div class="topic"><div class="ico">🛡️</div><h3 data-en="Police &amp; arrest" data-sw="Polisi na kukamatwa">Police &amp; arrest</h3><p data-en="Rights during a stop, search, or arrest." data-sw="Haki zako unaposimamishwa, kuchunguzwa, au kukamatwa.">Rights during a stop, search, or arrest.</p></div>
+        <div class="topic"><div class="ico">🏠</div><h3 data-en="Housing &amp; rent" data-sw="Nyumba na kupanga">Housing &amp; rent</h3><p data-en="Deposits, repairs, rent increases, landlord disputes." data-sw="Dipu, matengenezo, nyongeza ya rent, na mizozo ya nyumba.">Deposits, repairs, rent increases, landlord disputes.</p></div>
+        <div class="topic"><div class="ico">💼</div><h3 data-en="Employment" data-sw="Ajira na kazi">Employment</h3><p data-en="Contracts, pay, leave, and ending a job." data-sw="Mikataba, mshahara, likizo, na kukomeshwa kwa kazi.">Contracts, pay, leave, and ending a job.</p></div>
+        <div class="topic"><div class="ico">👨‍👩‍👧</div><h3 data-en="Family &amp; inheritance" data-sw="Familia na urithi">Family &amp; inheritance</h3><p data-en="Marriage, children, and family property." data-sw="Ndoa, watoto, na mali ya familia.">Marriage, children, and family property.</p></div>
+        <div class="topic"><div class="ico">📄</div><h3 data-en="Contracts &amp; small business" data-sw="Mikataba na biashara ndogo">Contracts &amp; small business</h3><p data-en="Agreements you sign, key terms, and red flags." data-sw="Makubaliano unazosaini, masharti muhimu, na ishara za tahadhari.">Agreements you sign, key terms, and red flags.</p></div>
+        <div class="topic"><div class="ico">🤝</div><h3 data-en="Civic rights &amp; duty" data-sw="Haki na wajibu wa raia">Civic rights &amp; duty</h3><p data-en="Public services, voting, and where to report problems." data-sw="Huduma za umma, kupiga kura, na mahali pa kuripoti matatizo.">Public services, voting, and where to report problems.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="pad">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label" data-en="About &amp; availability" data-sw="Kuhusu mimi na nafasi">About &amp; availability</div>
+        <h2 data-en="Behind the recordings" data-sw="Nyuma ya rekodi">Behind the recordings</h2>
+      </div>
+      <div class="about-grid">
+        <div class="panel">
+          <h3 data-en="Who I am" data-sw="Mimi ni nani">Who I am</h3>
+          <p data-en="I'm a first-year Bachelor of Laws student at Mount Kenya School of Law, interested in justice, advocacy, and public service. This site turns what I learn into short, plain-language recordings — so people can use the law in everyday decisions." data-sw="Mimi ni mwanafunzi wa mwaka wa kwanza wa Bachelor of Laws (LLB), Mount Kenya School of Law, na ninavutiwa na haki, uwakili, na huduma ya umma. Tovuti hii hugeuza ninachojifunza kuwa rekodi fupi za lugha rahisi — watu waweze kutumia sheria katika maamuzi ya kila siku.">I'm a first-year Bachelor of Laws student at Mount Kenya School of Law, interested in justice, advocacy, and public service. This site turns what I learn into short, plain-language recordings — so people can use the law in everyday decisions.</p>
+          <h3 data-en="Looking for" data-sw="Ninatafuta">Looking for</h3>
+          <p data-en="Internships, attachments, and volunteer opportunities in law. Disciplined, reliable, a quick learner, and fluent in English and Kiswahili." data-sw="Nafasi za internship, attachment, na kazi za hiari za kisheria. Nina nidhamu, ninategemeka, najifunza haraka, na ninazungumza Kiingereza na Kiswahili vyema.">Internships, attachments, and volunteer opportunities in law. Disciplined, reliable, a quick learner, and fluent in English and Kiswahili.</p>
+          <a class="btn btn-pri" href="#contact" data-en="Get in touch" data-sw="Wasiliana nami">Get in touch</a>
+        </div>
+        <div class="panel">
+          <h3 data-en="Quick facts" data-sw="Maelezo ya haraka">Quick facts</h3>
+          <div class="fact"><b data-en="Education" data-sw="Elimu">Education</b><span data-en="LLB in progress · Mount Kenya School of Law" data-sw="LLB unaendelea · Mount Kenya School of Law">LLB in progress · Mount Kenya School of Law</span></div>
+          <div class="fact"><b data-en="Languages" data-sw="Lugha">Languages</b><span data-en="English · Kiswahili fluent" data-sw="Kiingereza · Kiswahili ufasaha">English · Kiswahili fluent</span></div>
+          <div class="fact"><b data-en="Location" data-sw="Mahali">Location</b><span>Nairobi, Kenya</span></div>
+          <div style="margin-top:14px">
+            <div class="fact"><span data-en="English" data-sw="Kiingereza">English</span><span data-en="Fluent" data-sw="Ufasaha">Fluent</span></div>
+            <div class="bar"><i style="width:100%"></i></div>
+            <div class="fact"><span data-en="Kiswahili" data-sw="Kiswahili">Kiswahili</span><span data-en="Fluent" data-sw="Ufasaha">Fluent</span></div>
+            <div class="bar"><i style="width:95%"></i></div>
+            <div class="fact"><span data-en="Kamba" data-sw="Kikamba">Kamba</span><span data-en="Conversational" data-sw="Mazungumzo">Conversational</span></div>
+            <div class="bar"><i style="width:60%"></i></div>
+            <div class="fact"><span data-en="Spanish" data-sw="Kihispania">Spanish</span><span data-en="Basic" data-sw="Msingi">Basic</span></div>
+            <div class="bar"><i style="width:32%"></i></div>
+          </div>
+          <div class="tag-row" style="margin-top:14px">
+            <span data-en="Verbal &amp; written communication" data-sw="Mawasiliano ya maneno na maandishi">Verbal &amp; written communication</span>
+            <span data-en="Basic computer operations" data-sw="Ujuzi wa kompyuta wa msingi">Basic computer operations</span>
+            <span data-en="Quick learner" data-sw="Mwenye kujifunza haraka">Quick learner</span>
+            <span data-en="Team player" data-sw="Mchezaji wa timu">Team player</span>
+            <span data-en="Time management" data-sw="Mipangilio ya muda">Time management</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="hero" style="min-height:70vh">
+    <div class="wrap">
+      <div class="contact-card">
+        <div class="label" data-en="Get in touch" data-sw="Wasiliana">Get in touch</div>
+        <h2 style="color:var(--deep)" data-en="Open to legal internships &amp; attachments" data-sw="Niko wazi kwa internship na attachment za kisheria">Open to legal internships &amp; attachments</h2>
+        <p class="sec-sub" style="margin-left:auto;margin-right:auto" data-en="Referrals available on request. Reach out for collaborations, mentorship, or a recording feature." data-sw="Warefu wanapatikana ombi likitolewa. Nijalie kwa ushirikiano, ushauri, au kushirikishwa kwenye rekodi.">Referrals available on request. Reach out for collaborations, mentorship, or a recording feature.</p>
+        <div class="contact-chips">
+          <a href="tel:+254757603004">📞 0757 603 004</a>
+          <a href="mailto:itsgoldenflare@gmail.com">✉️ itsgoldenflare@gmail.com</a>
+          <a href="#home">📍 Nairobi, Kenya</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Fredrick Muli · Plain-language legal literacy in English and Kiswahili · Built as a static site for recordings</footer>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import * as THREE from 'three';
+
+const canvas = document.getElementById('bg');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x0E2A3A, 0.045);
+
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, .1, 100);
+camera.position.set(0, 1.6, 6);
+
+scene.add(new THREE.AmbientLight(0x9FD4EA, .9));
+const sun = new THREE.DirectionalLight(0xE8C877, 1.05); sun.position.set(5, 8, 4); scene.add(sun);
+const fill = new THREE.PointLight(0x57B8DE, 45, 42); fill.position.set(-4, 2.5, 3); scene.add(fill);
+
+// Water plane with gentle ripples
+const waterGeo = new THREE.PlaneGeometry(90, 90, 72, 72);
+const waterMat = new THREE.MeshStandardMaterial({ color:0x2E86B8, transparent:true, opacity:.85, roughness:.32, metalness:.18 });
+const water = new THREE.Mesh(waterGeo, waterMat);
+water.rotation.x = -Math.PI/2;
+water.position.y = 0;
+scene.add(water);
+
+// River stones
+const rockMat = new THREE.MeshStandardMaterial({ color:0x1C4A63, roughness:.85 });
+[[-6,-.25,-2,1.4],[6,-.3,-4,1.8],[2,-.45,-8,2.4],[-3,-.3,3,1.0],[8,-.2,2,1.1],[-8,-.35,6,1.2]].forEach(r=>{
+  const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r[3], 0), rockMat);
+  m.position.set(r[0], r[1], r[2]);
+  m.scale.y = .55;
+  m.rotation.set(Math.random()*3, Math.random()*3, 0);
+  scene.add(m);
+});
+
+// Distant blue hills
+const hillMat = new THREE.MeshBasicMaterial({ color:0x16384F, transparent:true, opacity:.72 });
+[[-15,-2.4,-18,7],[13,-2.6,-22,9],[0,-2.8,-28,12]].forEach(h=>{
+  const m = new THREE.Mesh(new THREE.SphereGeometry(h[3], 24, 16), hillMat);
+  m.position.set(h[0], -2.2, h[2]);
+  scene.add(m);
+});
+
+// Floating light particles (river mist / pollen)
+const N = window.innerWidth < 768 ? 260 : 540;
+const pos = new Float32Array(N*3);
+for(let i=0;i<N;i++){
+  pos[i*3]   = (Math.random()-.5)*24;
+  pos[i*3+1] = Math.random()*7;
+  pos[i*3+2] = (Math.random()-.5)*18 - 3;
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+const points = new THREE.Points(pGeo, new THREE.PointsMaterial({ color:0xBFE6F5, size:.05, transparent:true, opacity:.85, blending:THREE.AdditiveBlending, depthWrite:false }));
+scene.add(points);
+
+let scrollP = 0;
+window.addEventListener('scroll', ()=>{
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  scrollP = h > 0 ? window.scrollY / h : 0;
+}, { passive:true });
+
+const mouse = { x:0, y:0, tx:0, ty:0 };
+window.addEventListener('pointermove', e=>{
+  mouse.tx = (e.clientX/window.innerWidth - .5)*2;
+  mouse.ty = (e.clientY/window.innerHeight - .5)*2;
+}, { passive:true });
+
+const clock = new THREE.Clock();
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function renderFrame(){
+  const t = clock.getElapsedTime();
+  mouse.x += (mouse.tx - mouse.x)*.05;
+  mouse.y += (mouse.ty - mouse.y)*.05;
+
+  const p = waterGeo.attributes.position;
+  for(let i=0;i<p.count;i++){
+    const x = p.getX(i), y = p.getY(i);
+    p.setZ(i, Math.sin(x*.55 + t*1.1)*.16 + Math.cos(y*.42 + t*.8)*.13);
+  }
+  p.needsUpdate = true;
+  waterGeo.computeVertexNormals();
+
+  camera.position.x = mouse.x*.5;
+  camera.position.y = 1.6 + mouse.y*.25;
+  camera.position.z = 6 - scrollP*4.4;
+  camera.lookAt(0, .7, 0);
+  points.rotation.y = t*.03;
+
+  renderer.render(scene, camera);
+  if(!reduced) requestAnimationFrame(renderFrame);
+}
+renderFrame();
+
+window.addEventListener('resize', ()=>{
+  camera.aspect = window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+
+<script>
+// ===== Bilingual toggle =====
+var currentLang = localStorage.getItem('site-lang') || 'en';
+function applyLang(lang){
+  currentLang = lang;
+  localStorage.setItem('site-lang', lang);
+  document.documentElement.lang = lang === 'sw' ? 'sw' : 'en';
+  document.querySelectorAll('[data-en][data-sw]').forEach(function(el){
+    el.textContent = lang === 'sw' ? (el.getAttribute('data-sw') || el.getAttribute('data-en')) : el.getAttribute('data-en');
+  });
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-sw').classList.toggle('active', lang === 'sw');
+}
+document.getElementById('btn-en').addEventListener('click', function(){ applyLang('en'); });
+document.getElementById('btn-sw').addEventListener('click', function(){ applyLang('sw'); });
+applyLang(currentLang);
+
+// ===== Recording slot buttons =====
+var toast = document.getElementById('toast');
+var toastTimer;
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+}
+document.querySelectorAll('.slot-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    showToast(btn.dataset.slot + ' — drop your file into assets/recordings/ and I will refine the notes.');
+  });
+});
+
+// ===== Waveform bars =====
+document.querySelectorAll('.wave').forEach(function(w){
+  for(var i=0;i<26;i++){
+    var b=document.createElement('i');
+    b.style.height=(8 + Math.round(Math.abs(Math.sin(i*.7))*18)) + 'px';
+    b.style.opacity=(.45 + (i%5)*.12).toFixed(2);
+    w.appendChild(b);
+  }
+});
+
+// ===== Scroll progress bar =====
+var bar=document.getElementById('progress');
+window.addEventListener('scroll', function(){
+  var h=document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.width=(h>0 ? (window.scrollY/h)*100 : 0) + '%';
+},{passive:true});
+</script>
+</body>
+</html>
